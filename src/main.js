@@ -1,0 +1,110 @@
+import NiiVue, { SLICE_TYPE } from '@niivue/niivue';
+import './style.css';
+
+const PVALS = ['0.010','0.005','0.002','0.001'];
+const EXTENTS = {'0.010':200,'0.005':126,'0.002':74,'0.001':52};
+const EFFECTS = [
+  ['Phon_AnnaK','Phonological · AnnaK'], ['Phon_NN','Phonological · NN'],
+  ['Cog_AnnaK','Cognitive · AnnaK'], ['Cog_NN','Cognitive · NN']
+];
+const META = {subjects:77,df:72,mask:186336,voxel:8,acf:'0.566690 / 4.157964 / 8.491226'};
+const el = id => document.getElementById(id);
+const state = {effect:'Phon_AnnaK',p:'0.001',corrected:false,outline:false,view:'MULTIPLANAR',loaded:false,manifest:null};
+let nv = null;
+const base = import.meta.env.BASE_URL;
+const path = (dir,file)=>`${base}${dir}/${file}`;
+const app = document.getElementById('app');
+app.innerHTML = `
+<div class="shell"><aside class="sidebar">
+ <div class="logo"><div class="mark">◈</div><div><h2 class="brand">BARBIE</h2><div class="sub">ISC · RESEARCH ATLAS</div></div></div>
+ <nav class="nav"><button data-tab="explore" class="active">◫ &nbsp; Explore maps</button><button data-tab="montages">▦ &nbsp; Slice montages</button><button data-tab="clusters">◎ &nbsp; Cluster catalog</button><button data-tab="about">◇ &nbsp; Methods & files</button></nav>
+ <div class="side-note">BARBIE / PhonCog joint model<br>77 participants · 4 predictor terms<br>Voxel dimensions 2 × 2 × 2 mm<br><br>Local/hosted research viewer<br>Version 1.0</div>
+ </aside><main class="main"><header class="top"><div><h1>Intersubject correlation atlas</h1><p>Joint phonological and cognitive effects · BARBIE study</p></div><span class="pill" id="status">● Initializing viewer</span></header>
+ <div class="stats"><div class="stat"><div class="key">Subjects</div><div class="num">77</div></div><div class="stat"><div class="key">Predictors</div><div class="num">04</div></div><div class="stat"><div class="key">Mask voxels</div><div class="num">186,336</div></div><div class="stat"><div class="key">ACF effective FWHM</div><div class="num">10.29 <span style="font-size:14px">mm</span></div></div></div>
+ <section id="tab-explore"><div class="workspace"><div class="panel viewer"><div class="viewer-header"><h2>Statistical brain viewer</h2><div class="tabs" id="view-tabs"><button data-view="MULTIPLANAR" class="active">Multiplanar</button><button data-view="AXIAL">Axial</button><button data-view="CORONAL">Coronal</button><button data-view="SAGITTAL">Sagittal</button><button data-view="RENDER">3D</button></div></div><div class="screen"><canvas id="gl"></canvas><div id="hint" class="overlay-hint">Loading browser renderer…</div></div><div class="actionrow"><button class="btn" id="screenshot">Save current view (PNG)</button><span class="fine" id="viewer-note">Scroll to change slices · Drag to navigate or rotate</span></div></div>
+ <div class="panel"><h2 class="control-title">Analysis controls</h2><p class="fine">Effect-specific, two-sided t-statistic overlays.</p>
+ <div class="field"><label for="effect">Model predictor</label><select id="effect">${EFFECTS.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select></div>
+ <div class="field"><label for="p">Voxelwise p (two-sided)</label><select id="p">${PVALS.map(v=>`<option value="${v}" ${v==='0.001'?'selected':''}>${v}</option>`).join('')}</select></div>
+ <div class="field"><label>t cutoff · df = 72</label><div style="font-size:21px;font-weight:700" id="tcut">From prepared data</div></div>
+ <div class="field"><label>Clusterwise FWE α</label><div style="font-size:23px;font-weight:700">0.05</div><p class="fine">NN2 connectivity · two-sided</p></div>
+ <div class="field"><label>Minimum cluster extent</label><div style="font-size:23px;font-weight:700" id="extent">52 voxels / 416 mm³</div></div>
+ <div class="checks"><label class="check"><input type="checkbox" id="corrected"> Only show clusters meeting extent cutoff</label><label class="check"><input type="checkbox" id="outline"> Outline suprathreshold regions</label></div>
+ <div class="field"><label for="opacity">Overlay opacity <span id="opacity-label">80%</span></label><input id="opacity" type="range" min="10" max="100" value="80"></div>
+ <div class="note">Cluster sizes are from the observed ACF simulation. The pairwise ISC group's dependence structure has not yet been independently validated for FWE inference. Treat these as exploratory simulation-based overlays.</div></div></div></section>
+ <section id="tab-montages" class="hidden"><div class="panel"><h2>AFNI-style slice montages</h2><p class="description">Axial, coronal and sagittal grids, generated from the same t-statistic maps and threshold/cluster settings. These images are exported by the preparation script.</p><div id="gallery" class="gallery"></div></div></section>
+ <section id="tab-clusters" class="hidden"><div class="panel"><h2>Cluster catalog</h2><p class="description">Clusters are calculated separately for each effect and threshold, with positive and negative t-values handled separately. Coordinates are from the input NIfTI affine and should be interpreted in the dataset's verified standard space.</p><div class="actionrow"><button id="csv" class="btn">Download selected clusters (CSV)</button><span class="fine" id="cluster-count"></span></div><div class="table-wrap"><table><thead><tr><th>#</th><th>Sign</th><th>Voxels</th><th>Volume (mm³)</th><th>Peak t</th><th>Peak x</th><th>Peak y</th><th>Peak z</th></tr></thead><tbody id="cluster-rows"></tbody></table></div></div></section>
+ <section id="tab-about" class="hidden"><div class="panel"><h2>Methods & provenance</h2><p>The application displays the BARBIE joint PhonCog 3dISC model: <b>Phon_AnnaK</b> (sub-bricks 0–1), <b>Phon_NN</b> (2–3), <b>Cog_AnnaK</b> (4–5), <b>Cog_NN</b> (6–7). All t statistics carry 72 degrees of freedom. The original group grid was 80 × 95 × 75 at 2-mm isotropic resolution.</p><p>3dFWHMx ACF group-mean parameters were <b>0.566690, 4.157964, 8.491226</b>. 3dClustSim, AFNI 26.3.11, 10,000 iterations, NN2 two-sided, group mask 186,336 voxels.</p><div class="table-wrap"><table><thead><tr><th>Voxel p</th><th>FWE α</th><th>Minimum NN2 voxels</th><th>Volume</th></tr></thead><tbody>${PVALS.map(p=>`<tr><td>${p}</td><td>0.05</td><td>${EXTENTS[p]}</td><td>${EXTENTS[p]*8} mm³</td></tr>`).join('')}</tbody></table></div><p><b>Important:</b> The dashboard reflects simulation-based cluster extents, not a guarantee of valid group inference for pairwise dependent ISC measurements. The dataset coordinate space and anatomical underlay must be checked for alignment.</p><p id="data-status">No data manifest loaded.</p></div></section>
+ <footer class="footer">BARBIE ISC Viewer · Local-first neuroimaging research tool · No data is uploaded to a server by the viewer itself.</footer></main></div>`;
+
+function setStatus(msg,type='') { el('status').textContent = '● '+msg;el('status').className='pill '+type; }
+function fileExists(response){return response.ok && !/text\/html/.test(response.headers.get('content-type')||'');}
+async function getManifest(){try{const r=await fetch(path('data','manifest.json'),{cache:'no-cache'});if(!fileExists(r)) throw new Error('missing');return await r.json();}catch{return null;}}
+async function init(){
+ state.manifest=await getManifest();
+ if(!state.manifest){setStatus('Data preparation required');el('hint').textContent='Viewer is ready for your data. Run tools/prepare_data.py on the BARBIE 8-volume NIfTI to populate public/data/ and public/montages/.';el('data-status').textContent='No generated dataset currently installed. See README.md.';return;}
+ el('data-status').textContent=`Data manifest loaded: ${state.manifest.generated_at}. Underlay: ${state.manifest.underlay}.`;
+ try {
+   nv=new NiiVue({sliceType:SLICE_TYPE.MULTIPLANAR});
+   await nv.attachToCanvas(el('gl'));
+   state.loaded=true;
+   await updateMap();
+   setStatus('Data loaded','ok');
+ } catch(e){setStatus('Viewer loading failed','error');el('hint').textContent=`Could not load NIfTI: ${e.message}. Check browser console and data URLs.`;console.error(e);}
+}
+function tCut(){return state.manifest?.t_thresholds?.[state.p];}
+function mapFile(){return state.corrected ? `${state.effect}_p${state.p}_cluster.nii.gz` : `${state.effect}_t.nii.gz`;}
+async function updateMap(){
+ el('extent').textContent=`${EXTENTS[state.p]} voxels / ${EXTENTS[state.p]*8} mm³`;
+ el('tcut').textContent=tCut()?.toFixed(3)??'—';
+ updateClusters();updateGallery();
+ if(!state.loaded)return;
+ const hint=el('hint');hint.classList.remove('hidden');hint.textContent='Rendering selected map…';
+ try{
+   await nv.loadVolumes([
+     {url:path('data',state.manifest.underlay),colormap:'gray'},
+     {url:path('data',mapFile()),colormap:'redyell',colormapNegative:'winter'}
+   ]);
+   const cutoff=tCut()||3.4;
+   if(state.corrected){await nv.setVolume(1,{calMin:0.001,calMax:12,calMinNeg:-0.001,calMaxNeg:-12,opacity:Number(el('opacity').value)/100});}
+   else{await nv.setVolume(1,{calMin:cutoff,calMax:12,calMinNeg:-cutoff,calMaxNeg:-12,opacity:Number(el('opacity').value)/100});}
+   nv.volumeOutlineWidth=state.outline?1:0;
+   nv.sliceType=SLICE_TYPE[state.view];
+   hint.classList.add('hidden');setStatus('Data loaded','ok');
+ }catch(err){hint.textContent=`Could not render ${mapFile()}: ${err.message}`;setStatus('Render failed','error');console.error(err);}
+}
+function updateClusters(){
+ const clusters=state.manifest?.clusters?.[state.effect]?.[state.p]||[];
+ const shown=state.corrected?clusters.filter(x=>x.voxels>=EXTENTS[state.p]):clusters;
+ el('cluster-count').textContent=`${shown.length} ${state.corrected?'extent-filtered':'suprathreshold'} clusters`;
+ el('cluster-rows').innerHTML=shown.length?shown.map((r,i)=>`<tr><td>${i+1}</td><td>${r.sign}</td><td>${r.voxels}</td><td>${r.volume_mm3}</td><td>${r.peak_t.toFixed(2)}</td><td>${r.peak_xyz.map(x=>x.toFixed(1)).join('</td><td>')}</td></tr>`).join(''):'<tr><td colspan="8">No cluster catalog available for this selection.</td></tr>';
+}
+function updateGallery(){
+ const div=el('gallery');div.replaceChildren();
+ for(const plane of ['axial','coronal','sagittal']){
+   const img=path('montages',`${state.effect}_p${state.p}_${state.corrected?'cluster':'voxel'}_${plane}.png`);
+   const fig=document.createElement('figure');const label=document.createElement('figcaption');label.textContent=`${plane.toUpperCase()} · ${state.effect} · p = ${state.p}${state.corrected?' · NN2 FWE extent':''}`;
+   const pic=document.createElement('img');pic.src=img;pic.alt=label.textContent;pic.onerror=()=>{pic.alt='Montage not generated; run preparation script.';pic.style.minHeight='150px'};
+   fig.append(pic,label);div.append(fig);
+ }
+}
+for(const b of document.querySelectorAll('[data-tab]'))b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('section[id^="tab-"]').forEach(x=>x.classList.toggle('hidden',x.id!==`tab-${b.dataset.tab}`));
+ if(nv && b.dataset.tab==='explore')nv.drawScene?.();
+});
+for(const b of document.querySelectorAll('[data-view]'))b.addEventListener('click',()=>{
+ state.view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));if(nv)nv.sliceType=SLICE_TYPE[state.view];
+});
+el('effect').addEventListener('change',e=>{state.effect=e.target.value;updateMap();});
+el('p').addEventListener('change',e=>{state.p=e.target.value;updateMap();});
+el('corrected').addEventListener('change',e=>{state.corrected=e.target.checked;updateMap();});
+el('outline').addEventListener('change',e=>{state.outline=e.target.checked;if(nv)nv.volumeOutlineWidth=state.outline?1:0;});
+el('opacity').addEventListener('input',e=>{el('opacity-label').textContent=e.target.value+'%';if(nv)nv.setVolume(1,{opacity:Number(e.target.value)/100});});
+el('screenshot').addEventListener('click',()=>{const canvas=el('gl');const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download=`BARBIE_${state.effect}_${state.view}_p${state.p}.png`;a.click();});
+el('csv').addEventListener('click',()=>{
+ const clusters=state.manifest?.clusters?.[state.effect]?.[state.p]||[];const sel=state.corrected?clusters.filter(x=>x.voxels>=EXTENTS[state.p]):clusters;
+ const cols=['effect','p','sign','voxels','volume_mm3','peak_t','peak_x','peak_y','peak_z'];
+ const lines=[cols.join(','),...sel.map(r=>[state.effect,state.p,r.sign,r.voxels,r.volume_mm3,r.peak_t,...r.peak_xyz].join(','))];
+ const url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download=`BARBIE_${state.effect}_p${state.p}_clusters.csv`;a.click();URL.revokeObjectURL(url);
+});
+init();updateGallery();
