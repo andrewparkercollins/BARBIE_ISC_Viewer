@@ -1,0 +1,322 @@
+{
+  "Cog_AnnaK_p0.010_voxel": [
+    {
+      "name": "Cog_AnnaK_p0.010_voxel_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Cog_AnnaK_p0.010_voxel_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Cog_AnnaK_p0.010_cluster": [
+    {
+      "name": "Cog_AnnaK_p0.010_cluster_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Cog_AnnaK_p0.010_cluster_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Cog_AnnaK_p0.005_voxel": [
+    {
+      "name": "Cog_AnnaK_p0.005_voxel_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Cog_AnnaK_p0.005_voxel_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Cog_AnnaK_p0.005_cluster": [
+    {
+      "name": "Cog_AnnaK_p0.005_cluster_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Cog_AnnaK_p0.005_cluster_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Cog_AnnaK_p0.002_voxel": [
+    {
+      "name": "Cog_AnnaK_p0.002_voxel_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Cog_AnnaK_p0.002_voxel_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Cog_AnnaK_p0.002_cluster": [
+    {
+      "name": "Cog_AnnaK_p0.002_cluster_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Cog_AnnaK_p0.002_cluster_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Cog_AnnaK_p0.001_voxel": [
+    {
+      "name": "Cog_AnnaK_p0.001_voxel_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Cog_AnnaK_p0.001_voxel_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Cog_AnnaK_p0.001_cluster": [
+    {
+      "name": "Cog_AnnaK_p0.001_cluster_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Cog_AnnaK_p0.001_cluster_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Cog_NN_p0.010_voxel": [
+    {
+      "name": "Cog_NN_p0.010_voxel_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Cog_NN_p0.010_voxel_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Cog_NN_p0.010_cluster": [
+    {
+      "name": "Cog_NN_p0.010_cluster_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Cog_NN_p0.010_cluster_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Cog_NN_p0.005_voxel": [
+    {
+      "name": "Cog_NN_p0.005_voxel_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Cog_NN_p0.005_voxel_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Cog_NN_p0.005_cluster": [
+    {
+      "name": "Cog_NN_p0.005_cluster_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Cog_NN_p0.005_cluster_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Cog_NN_p0.002_voxel": [
+    {
+      "name": "Cog_NN_p0.002_voxel_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Cog_NN_p0.002_voxel_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Cog_NN_p0.002_cluster": [
+    {
+      "name": "Cog_NN_p0.002_cluster_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Cog_NN_p0.002_cluster_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Cog_NN_p0.001_voxel": [
+    {
+      "name": "Cog_NN_p0.001_voxel_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Cog_NN_p0.001_voxel_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Cog_NN_p0.001_cluster": [
+    {
+      "name": "Cog_NN_p0.001_cluster_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Cog_NN_p0.001_cluster_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Phon_AnnaK_p0.010_voxel": [
+    {
+      "name": "Phon_AnnaK_p0.010_voxel_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Phon_AnnaK_p0.010_voxel_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Phon_AnnaK_p0.010_cluster": [
+    {
+      "name": "Phon_AnnaK_p0.010_cluster_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Phon_AnnaK_p0.010_cluster_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Phon_AnnaK_p0.005_voxel": [
+    {
+      "name": "Phon_AnnaK_p0.005_voxel_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Phon_AnnaK_p0.005_voxel_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Phon_AnnaK_p0.005_cluster": [
+    {
+      "name": "Phon_AnnaK_p0.005_cluster_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Phon_AnnaK_p0.005_cluster_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Phon_AnnaK_p0.002_voxel": [
+    {
+      "name": "Phon_AnnaK_p0.002_voxel_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Phon_AnnaK_p0.002_voxel_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Phon_AnnaK_p0.002_cluster": [
+    {
+      "name": "Phon_AnnaK_p0.002_cluster_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Phon_AnnaK_p0.002_cluster_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Phon_AnnaK_p0.001_voxel": [
+    {
+      "name": "Phon_AnnaK_p0.001_voxel_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Phon_AnnaK_p0.001_voxel_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Phon_AnnaK_p0.001_cluster": [
+    {
+      "name": "Phon_AnnaK_p0.001_cluster_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Phon_AnnaK_p0.001_cluster_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Phon_NN_p0.010_voxel": [
+    {
+      "name": "Phon_NN_p0.010_voxel_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Phon_NN_p0.010_voxel_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Phon_NN_p0.010_cluster": [
+    {
+      "name": "Phon_NN_p0.010_cluster_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Phon_NN_p0.010_cluster_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Phon_NN_p0.005_voxel": [
+    {
+      "name": "Phon_NN_p0.005_voxel_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Phon_NN_p0.005_voxel_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Phon_NN_p0.005_cluster": [
+    {
+      "name": "Phon_NN_p0.005_cluster_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Phon_NN_p0.005_cluster_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Phon_NN_p0.002_voxel": [
+    {
+      "name": "Phon_NN_p0.002_voxel_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Phon_NN_p0.002_voxel_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Phon_NN_p0.002_cluster": [
+    {
+      "name": "Phon_NN_p0.002_cluster_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Phon_NN_p0.002_cluster_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Phon_NN_p0.001_voxel": [
+    {
+      "name": "Phon_NN_p0.001_voxel_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Phon_NN_p0.001_voxel_negative.obj",
+      "sign": "negative"
+    }
+  ],
+  "Phon_NN_p0.001_cluster": [
+    {
+      "name": "Phon_NN_p0.001_cluster_positive.obj",
+      "sign": "positive"
+    },
+    {
+      "name": "Phon_NN_p0.001_cluster_negative.obj",
+      "sign": "negative"
+    }
+  ]
+}

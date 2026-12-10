@@ -1,3 +1,4 @@
+import { BarbieMeshView, mountLayer } from './mesh-view.js';
 import NiiVue, { SLICE_TYPE } from '@niivue/niivue';
 import './style.css';
 
@@ -53,25 +54,259 @@ async function init(){
 }
 function tCut(){return state.manifest?.t_thresholds?.[state.p];}
 function mapFile(){return state.corrected ? `${state.effect}_p${state.p}_cluster.nii.gz` : `${state.effect}_t.nii.gz`;}
-async function updateMap(){
- el('extent').textContent=`${EXTENTS[state.p]} voxels / ${EXTENTS[state.p]*8} mm³`;
- el('tcut').textContent=tCut()?.toFixed(3)??'—';
- updateClusters();updateGallery();
- if(!state.loaded)return;
- const hint=el('hint');hint.classList.remove('hidden');hint.textContent='Rendering selected map…';
- try{
-   await nv.loadVolumes([
-     {url:path('data',state.manifest.underlay),colormap:'gray'},
-     {url:path('data',mapFile()),colormap:'redyell',colormapNegative:'winter'}
-   ]);
-   const cutoff=tCut()||3.4;
-   if(state.corrected){await nv.setVolume(1,{calMin:0.001,calMax:12,calMinNeg:-0.001,calMaxNeg:-12,opacity:Number(el('opacity').value)/100});}
-   else{await nv.setVolume(1,{calMin:cutoff,calMax:12,calMinNeg:-cutoff,calMaxNeg:-12,opacity:Number(el('opacity').value)/100});}
-   nv.volumeOutlineWidth=state.outline?1:0;
-   nv.sliceType=SLICE_TYPE[state.view];
-   hint.classList.add('hidden');setStatus('Data loaded','ok');
- }catch(err){hint.textContent=`Could not render ${mapFile()}: ${err.message}`;setStatus('Render failed','error');console.error(err);}
+
+
+let renderQueue = Promise.resolve();
+let renderRevision = 0;
+let activeRenderMode = null;
+
+let meshView = null;
+let outlineBase = null;
+let outlineCanvas = null;
+let outlineSetup = null;
+let savedColorbar = null;
+
+function displayStem() {
+    return `${state.effect}_p${state.p}_${state.corrected?'cluster':'voxel'}`;
 }
+
+async function ensureOutlineBase() {
+    if (!outlineSetup) {
+        outlineSetup = (async () => {
+            outlineCanvas = document.createElement('canvas');
+            outlineCanvas.style.pointerEvents = 'none';
+
+            mountLayer(el('gl'), outlineCanvas, 1);
+
+            outlineBase = new NiiVue({
+                sliceType: SLICE_TYPE[state.view]
+            });
+
+            await outlineBase.attachToCanvas(outlineCanvas);
+
+            await outlineBase.loadVolumes([{
+                url: path('data', state.manifest.underlay),
+                colormap: 'gray',
+                calMin: 0,
+                calMax: 211
+            }]);
+
+            outlineBase.isColorbarVisible = false;
+        })();
+    }
+
+    await outlineSetup;
+}
+
+function hideOutlineBase() {
+    el('gl').style.opacity = '1';
+
+    if (outlineCanvas)
+        outlineCanvas.style.visibility = 'hidden';
+
+    if (outlineBase)
+        nv.broadcastTo();
+
+    if (savedColorbar !== null) {
+        nv.isColorbarVisible = savedColorbar;
+        savedColorbar = null;
+    }
+}
+
+async function applyOverlayOpacity() {
+    if (!nv || !activeRenderMode) return;
+
+    const opacity = Number(el('opacity').value) / 100;
+
+    if (activeRenderMode === 'RENDER') {
+        meshView?.setOpacity(opacity);
+        return;
+    }
+
+    if (state.outline) {
+        await ensureOutlineBase();
+
+        if (!state.outline || activeRenderMode === 'RENDER')
+            return;
+
+        if (savedColorbar === null)
+            savedColorbar = !!nv.isColorbarVisible;
+
+        nv.isColorbarVisible = false;
+
+        await nv.setVolume(1, {
+            opacity: 1,
+            visible: true
+        });
+
+        nv.volumeOutlineWidth = 1;
+
+        outlineBase.sliceType = SLICE_TYPE[state.view];
+
+        nv.broadcastTo([outlineBase], {
+            '2d': true,
+            sliceType: true,
+            viewport: true,
+            calMin: true,
+            calMax: true
+        });
+
+        outlineCanvas.style.visibility = 'visible';
+
+        el('gl').style.opacity =
+            Number(el('opacity').value) / 100;
+
+        nv.drawScene?.();
+
+    } else {
+        hideOutlineBase();
+        nv.volumeOutlineWidth = 0;
+
+        await nv.setVolume(1, {
+            opacity,
+            visible: opacity > 0
+        });
+
+        nv.drawScene?.();
+    }
+}
+
+function updateMap() {
+    el('extent').textContent =
+        `${EXTENTS[state.p]} voxels / ${EXTENTS[state.p]*8} mm³`;
+
+    el('tcut').textContent = tCut()?.toFixed(3) ?? '—';
+
+    updateClusters();
+    updateGallery();
+
+    if (!state.loaded) return Promise.resolve();
+
+    const revision = ++renderRevision;
+
+    renderQueue = renderQueue.catch(console.error).then(async () => {
+        if (revision !== renderRevision) return;
+
+        const hint = el('hint');
+        const stem = displayStem();
+        const mode = state.view;
+        const cutoff = tCut() || 3.4;
+
+        activeRenderMode = null;
+
+        hideOutlineBase();
+        meshView?.hide();
+
+        hint.classList.remove('hidden');
+        hint.textContent = 'Rendering selected map…';
+
+        try {
+            if (mode === 'RENDER') {
+
+                if (!meshView)
+                    meshView = new BarbieMeshView(el('gl'));
+
+                const response = await fetch(
+                    path('data', 'display/index.json'),
+                    { cache: 'no-cache' }
+                );
+
+                if (!response.ok)
+                    throw new Error('Display mesh index unavailable');
+
+                const index = await response.json();
+
+                if (!Object.hasOwn(index, stem))
+                    throw new Error('Missing mesh selection: ' + stem);
+
+                const files = index[stem].map(item => ({
+                    sign: item.sign,
+                    url: path('data', 'display/surface/' + item.name)
+                }));
+
+                await meshView.load(
+                    path('data', 'display/surface/anatomy.obj'),
+                    files
+                );
+
+                meshView.show();
+
+            } else {
+
+                await nv.loadVolumes([
+                    {
+                        url: path('data', state.manifest.underlay),
+                        colormap: 'gray',
+                        calMin: 0,
+                        calMax: 211
+                    },
+                    {
+                        url: path('data', 'display/' + stem + '.nii.gz'),
+                        colormap: 'redyell',
+                        colormapNegative: 'winter',
+                        calMin: cutoff,
+                        calMax: 12,
+                        calMinNeg: -cutoff,
+                        calMaxNeg: -12,
+                        colormapType: 0,
+                        isNearestInterpolation: true
+                    }
+                ]);
+
+                await nv.setVolume(1, {
+                    isNearestInterpolation: true
+                });
+
+                nv.sliceType = SLICE_TYPE[mode];
+            }
+
+            activeRenderMode = mode;
+            await applyOverlayOpacity();
+
+            hint.classList.add('hidden');
+
+            setStatus(
+                mode === 'RENDER'
+                    ? '3D surfaces loaded'
+                    : 'Anatomically masked display loaded',
+                'ok'
+            );
+
+        } catch (err) {
+            hint.textContent = `Rendering failed: ${err.message}`;
+            setStatus('Render failed', 'error');
+            console.error(err);
+        }
+    });
+
+    return renderQueue;
+}
+
+function captureCurrentCanvas() {
+    if (activeRenderMode === 'RENDER')
+        return meshView.canvas;
+
+    const main = el('gl');
+
+    if (!state.outline || !outlineCanvas)
+        return main;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = main.width;
+    canvas.height = main.height;
+
+    const ctx = canvas.getContext('2d');
+
+    outlineBase?.drawScene?.();
+    ctx.drawImage(outlineCanvas, 0, 0, canvas.width, canvas.height);
+
+    nv.drawScene?.();
+    ctx.globalAlpha = Number(el('opacity').value) / 100;
+    ctx.drawImage(main, 0, 0);
+
+    return canvas;
+}
+
 function updateClusters(){
  const clusters=state.manifest?.clusters?.[state.effect]?.[state.p]||[];
  const shown=state.corrected?clusters.filter(x=>x.voxels>=EXTENTS[state.p]):clusters;
@@ -92,15 +327,36 @@ for(const b of document.querySelectorAll('[data-tab]'))b.addEventListener('click
  document.querySelectorAll('section[id^="tab-"]').forEach(x=>x.classList.toggle('hidden',x.id!==`tab-${b.dataset.tab}`));
  if(nv && b.dataset.tab==='explore')nv.drawScene?.();
 });
-for(const b of document.querySelectorAll('[data-view]'))b.addEventListener('click',()=>{
- state.view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));if(nv)nv.sliceType=SLICE_TYPE[state.view];
-});
+
+for (const b of document.querySelectorAll('[data-view]')) {
+    b.addEventListener('click', () => {
+        state.view = b.dataset.view;
+
+        document.querySelectorAll('[data-view]').forEach(
+            x => x.classList.toggle('active', x === b)
+        );
+
+        el('opacity').disabled = false;
+        el('opacity-label').textContent =
+            el('opacity').value + '%';
+
+        updateMap();
+    });
+}
 el('effect').addEventListener('change',e=>{state.effect=e.target.value;updateMap();});
 el('p').addEventListener('change',e=>{state.p=e.target.value;updateMap();});
 el('corrected').addEventListener('change',e=>{state.corrected=e.target.checked;updateMap();});
-el('outline').addEventListener('change',e=>{state.outline=e.target.checked;if(nv)nv.volumeOutlineWidth=state.outline?1:0;});
-el('opacity').addEventListener('input',e=>{el('opacity-label').textContent=e.target.value+'%';if(nv)nv.setVolume(1,{opacity:Number(e.target.value)/100});});
-el('screenshot').addEventListener('click',()=>{const canvas=el('gl');const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download=`BARBIE_${state.effect}_${state.view}_p${state.p}.png`;a.click();});
+
+el('outline').addEventListener('change', e => {
+    state.outline = e.target.checked;
+    applyOverlayOpacity().catch(console.error);
+});
+
+el('opacity').addEventListener('input', e => {
+    el('opacity-label').textContent = e.target.value + '%';
+    applyOverlayOpacity().catch(console.error);
+});
+el('screenshot').addEventListener('click',()=>{const canvas=captureCurrentCanvas();const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download=`BARBIE_${state.effect}_${state.view}_p${state.p}.png`;a.click();});
 el('csv').addEventListener('click',()=>{
  const clusters=state.manifest?.clusters?.[state.effect]?.[state.p]||[];const sel=state.corrected?clusters.filter(x=>x.voxels>=EXTENTS[state.p]):clusters;
  const cols=['effect','p','sign','voxels','volume_mm3','peak_t','peak_x','peak_y','peak_z'];

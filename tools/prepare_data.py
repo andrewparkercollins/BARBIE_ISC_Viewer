@@ -85,7 +85,7 @@ def montage(name,p,mode,plane,overlay,cutoff):
     fig,axs=plt.subplots(3,5,figsize=(16,9),facecolor='#081322')
     for ax,index in zip(axs.flat,ids):
         axial=np.take(anatomy,index,axis=axis);val=np.take(ov,index,axis=axis)
-        if plane=='sagittal':axial=axial.T;val=val.T
+        # Canonical RAS slices are oriented using np.rot90 below.
         ax.imshow(np.rot90(axial),cmap='gray',vmin=ulo,vmax=uhi,interpolation='nearest')
         val=np.rot90(val);cut=float(cutoff) if mode=='voxel' else 1e-7
         pos=np.ma.masked_where(val<cut,val);neg=np.ma.masked_where(val>-cut,val)
