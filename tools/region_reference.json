@@ -1,0 +1,1051 @@
+{
+  "citations": {
+    "speech": {
+      "title": "Hickok & Poeppel (2007), The cortical organization of speech processing",
+      "url": "https://doi.org/10.1038/nrn2113"
+    },
+    "semantic": {
+      "title": "Binder et al. (2009), Where is the semantic system?",
+      "url": "https://doi.org/10.1093/cercor/bhp055"
+    },
+    "syntax": {
+      "title": "Friederici (2011), The brain basis of language processing",
+      "url": "https://doi.org/10.1152/physrev.00006.2011"
+    },
+    "language": {
+      "title": "Fedorenko, Ivanova & Regev (2024), The language network as a natural kind",
+      "url": "https://doi.org/10.1038/s41583-024-00802-4"
+    },
+    "syntax_caution": {
+      "title": "Fedorenko et al. (2020), Lack of selectivity for syntax relative to word meanings throughout the language network",
+      "url": "https://doi.org/10.1016/j.cognition.2020.104348"
+    },
+    "md": {
+      "title": "Fedorenko, Duncan & Kanwisher (2013), Broad domain generality in focal regions of frontal and parietal cortex",
+      "url": "https://doi.org/10.1073/pnas.1315235110"
+    },
+    "control": {
+      "title": "Duncan (2010), The multiple-demand system",
+      "url": "https://doi.org/10.1016/j.tics.2010.01.004"
+    },
+    "basal": {
+      "title": "Bostan, Dum & Strick (2018), Functional anatomy of basal ganglia circuits",
+      "url": "https://doi.org/10.1159/000480748"
+    },
+    "thalamus": {
+      "title": "Halassa & Kastner (2017), Thalamic functions in distributed cognitive control",
+      "url": "https://doi.org/10.1038/s41593-017-0020-1"
+    },
+    "cerebellum": {
+      "title": "Stoodley & Schmahmann (2009), Functional topography in the human cerebellum",
+      "url": "https://doi.org/10.1016/j.neuroimage.2008.08.039"
+    },
+    "insula": {
+      "title": "Kurth et al. (2010), Functional differentiation and integration within the human insula",
+      "url": "https://doi.org/10.1007/s00429-010-0255-z"
+    },
+    "mtl": {
+      "title": "Squire, Stark & Clark (2004), The medial temporal lobe",
+      "url": "https://doi.org/10.1146/annurev.neuro.27.070203.144130"
+    },
+    "emotion": {
+      "title": "Phelps (2004), Human emotion and memory",
+      "url": "https://doi.org/10.1016/j.conb.2004.03.015"
+    },
+    "vision": {
+      "title": "Goodale & Milner (1992), Separate visual pathways for perception and action",
+      "url": "https://doi.org/10.1016/0166-2236(92)90344-8"
+    },
+    "hcp": {
+      "title": "Glasser et al. (2016), A multi-modal parcellation of human cerebral cortex",
+      "url": "https://doi.org/10.1038/nature18933"
+    },
+    "lana": {
+      "title": "Lipkin et al. (2022), Probabilistic atlas for the language network",
+      "url": "https://doi.org/10.1038/s41597-022-01645-3"
+    },
+    "md_atlas": {
+      "title": "Lipkin, Blank & Fedorenko (2023), Probabilistic atlases for MD and ToM networks",
+      "url": "https://doi.org/10.6084/m9.figshare.22306348"
+    },
+    "white_matter": {
+      "title": "Mori et al. (2008), Stereotaxic white matter atlas",
+      "url": "https://doi.org/10.1016/j.neuroimage.2007.12.035"
+    },
+    "language_tracts": {
+      "title": "Dick & Tremblay (2012), Beyond the arcuate fasciculus",
+      "url": "https://doi.org/10.1093/brain/aws222"
+    },
+    "fornix": {
+      "title": "Douet & Chang (2014), Fornix as an imaging marker for episodic memory deficits",
+      "url": "https://doi.org/10.3389/fnagi.2014.00343"
+    },
+    "brainstem": {
+      "title": "Neuroanatomy, Reticular Activating System (NCBI Bookshelf)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK549835/"
+    },
+    "hypothalamus": {
+      "title": "Seoane-Collazo et al. (2015), Hypothalamic-autonomic control of energy homeostasis",
+      "url": "https://doi.org/10.1007/s12020-015-0658-y"
+    },
+    "brainmap": {
+      "title": "BrainMap Behavioral Domain taxonomy",
+      "url": "https://www.brainmap.org/taxonomy/behaviors/"
+    }
+  },
+  "entries": [
+    {
+      "id": "stg",
+      "aliases": [
+        "superiortemporal",
+        "superior temporal gyrus",
+        "STG",
+        "BA22",
+        "Brodmann area 22",
+        "area 22"
+      ],
+      "category": "Auditory / language",
+      "tags": [
+        "Auditory association",
+        "Speech perception",
+        "Comprehension"
+      ],
+      "description": "Superior temporal auditory association cortex participates in speech and sound analysis. Posterior and anterior subregions and the two hemispheres differ; a gyral label alone cannot locate a language-selective fROI.",
+      "citations": [
+        "speech",
+        "language"
+      ],
+      "domains": [
+        "Perception",
+        "Cognition"
+      ]
+    },
+    {
+      "id": "heschl",
+      "aliases": [
+        "transversetemporal",
+        "transverse temporal gyrus",
+        "Heschl gyrus",
+        "Heschls gyrus",
+        "BA41",
+        "Brodmann area 41",
+        "area 41",
+        "BA42",
+        "Brodmann area 42",
+        "area 42",
+        "TE1.0",
+        "TE1.1",
+        "TE1.2"
+      ],
+      "category": "Auditory",
+      "tags": [
+        "Acoustic analysis",
+        "Auditory perception"
+      ],
+      "description": "Primary and adjacent auditory cortex process acoustic properties; precise fields differ in tonotopy, anatomy and response selectivity.",
+      "citations": [
+        "speech",
+        "hcp"
+      ],
+      "domains": [
+        "Perception"
+      ]
+    },
+    {
+      "id": "mtg",
+      "aliases": [
+        "middletemporal",
+        "middle temporal gyrus",
+        "MTG",
+        "BA21",
+        "Brodmann area 21",
+        "area 21"
+      ],
+      "category": "Language / semantics",
+      "tags": [
+        "Lexical-semantic access",
+        "Comprehension",
+        "Semantic knowledge"
+      ],
+      "description": "Middle temporal association cortex, particularly left-lateralized portions, is commonly implicated in word meaning and comprehension; it also supports nonlinguistic semantic knowledge.",
+      "citations": [
+        "semantic",
+        "speech",
+        "language"
+      ],
+      "domains": [
+        "Cognition"
+      ]
+    },
+    {
+      "id": "it",
+      "aliases": [
+        "inferiortemporal",
+        "inferior temporal gyrus",
+        "ITG",
+        "BA20",
+        "Brodmann area 20",
+        "area 20"
+      ],
+      "category": "Vision / semantics",
+      "tags": [
+        "Object representations",
+        "Semantic access"
+      ],
+      "description": "Inferior temporal cortex contributes to ventral visual processing and object representations; some portions participate in semantic processing.",
+      "citations": [
+        "vision",
+        "semantic"
+      ],
+      "domains": [
+        "Perception",
+        "Cognition"
+      ]
+    },
+    {
+      "id": "sts",
+      "aliases": [
+        "bankssts",
+        "banks of superior temporal sulcus",
+        "superior temporal sulcus",
+        "STS"
+      ],
+      "category": "Auditory / language",
+      "tags": [
+        "Speech comprehension",
+        "Audiovisual integration"
+      ],
+      "description": "Temporal sulcal association regions participate in speech-related auditory processing; neighboring areas have heterogeneous functions.",
+      "citations": [
+        "speech",
+        "language"
+      ],
+      "domains": [
+        "Perception",
+        "Cognition"
+      ]
+    },
+    {
+      "id": "tp",
+      "aliases": [
+        "temporalpole",
+        "temporal pole",
+        "BA38",
+        "Brodmann area 38",
+        "area 38"
+      ],
+      "category": "Semantics / language",
+      "tags": [
+        "Conceptual knowledge",
+        "Comprehension"
+      ],
+      "description": "Anterior temporal cortex participates in semantic and language processing within broader temporal and frontal circuits.",
+      "citations": [
+        "language",
+        "semantic"
+      ],
+      "domains": [
+        "Cognition"
+      ]
+    },
+    {
+      "id": "ifgop",
+      "aliases": [
+        "parsopercularis",
+        "pars opercularis",
+        "BA44",
+        "Brodmann area 44",
+        "area 44"
+      ],
+      "category": "Language / motor / control",
+      "tags": [
+        "Syntactic processing",
+        "Phonological processing",
+        "Speech articulation"
+      ],
+      "description": "Left inferior frontal opercular cortex has been implicated in syntax and speech-related processes. Nearby domain-general and motor populations may contribute; evidence does not establish an exclusively syntactic center.",
+      "citations": [
+        "syntax",
+        "syntax_caution",
+        "language",
+        "speech"
+      ],
+      "domains": [
+        "Cognition",
+        "Action"
+      ]
+    },
+    {
+      "id": "ifgtri",
+      "aliases": [
+        "parstriangularis",
+        "pars triangularis",
+        "BA45",
+        "Brodmann area 45",
+        "area 45"
+      ],
+      "category": "Language / control",
+      "tags": [
+        "Combinatorial processing",
+        "Lexical-semantic processing",
+        "Syntactic processing"
+      ],
+      "description": "Left inferior frontal triangular cortex is associated with language comprehension and combination of linguistic information, including syntactic and semantic demands. Gyral and cytoarchitectonic borders are not interchangeable.",
+      "citations": [
+        "syntax",
+        "syntax_caution",
+        "language",
+        "semantic"
+      ],
+      "domains": [
+        "Cognition"
+      ]
+    },
+    {
+      "id": "ifgorb",
+      "aliases": [
+        "parsorbitalis",
+        "pars orbitalis",
+        "BA47",
+        "Brodmann area 47",
+        "area 47"
+      ],
+      "category": "Language / semantics",
+      "tags": [
+        "Semantic retrieval",
+        "Comprehension"
+      ],
+      "description": "Inferior frontal orbital portions participate in semantic tasks and interact with temporal association regions; this is not an exclusively linguistic parcel.",
+      "citations": [
+        "semantic",
+        "language"
+      ],
+      "domains": [
+        "Cognition"
+      ]
+    },
+    {
+      "id": "ifg",
+      "aliases": [
+        "inferior frontal gyrus",
+        "IFG"
+      ],
+      "category": "Language / control",
+      "tags": [
+        "Language comprehension",
+        "Syntactic processing",
+        "Semantic processing"
+      ],
+      "description": "Inferior frontal cortex contains multiple neighboring populations involved in language, executive control and speech. Left frontal language regions respond to both structure and meaning.",
+      "citations": [
+        "language",
+        "syntax",
+        "syntax_caution",
+        "md"
+      ],
+      "domains": [
+        "Cognition",
+        "Action"
+      ]
+    },
+    {
+      "id": "smg",
+      "aliases": [
+        "supramarginal",
+        "supramarginal gyrus",
+        "SMG",
+        "BA40",
+        "Brodmann area 40",
+        "area 40"
+      ],
+      "category": "Language / sensorimotor",
+      "tags": [
+        "Phonological working memory",
+        "Sensorimotor integration"
+      ],
+      "description": "Inferior parietal and supramarginal portions of the dorsal speech stream contribute to mapping speech sounds to articulatory systems; localization varies by task.",
+      "citations": [
+        "speech"
+      ],
+      "domains": [
+        "Cognition",
+        "Action"
+      ]
+    },
+    {
+      "id": "angular",
+      "aliases": [
+        "angular gyrus",
+        "BA39",
+        "Brodmann area 39",
+        "area 39"
+      ],
+      "category": "Semantics / association",
+      "tags": [
+        "Conceptual integration",
+        "Semantic memory"
+      ],
+      "description": "Posterior inferior parietal cortex is repeatedly implicated in semantic tasks. Angular gyrus includes functionally heterogeneous association regions.",
+      "citations": [
+        "semantic"
+      ],
+      "domains": [
+        "Cognition"
+      ]
+    },
+    {
+      "id": "ipl",
+      "aliases": [
+        "inferiorparietal",
+        "inferior parietal lobule",
+        "inferior parietal gyrus"
+      ],
+      "category": "Association / control",
+      "tags": [
+        "Semantic knowledge",
+        "Attention",
+        "Task demands"
+      ],
+      "description": "Inferior parietal cortex encompasses semantic and other association regions, as well as subdivisions engaged in domain-general task demands.",
+      "citations": [
+        "semantic",
+        "md"
+      ],
+      "domains": [
+        "Cognition"
+      ]
+    },
+    {
+      "id": "spl",
+      "aliases": [
+        "superiorparietal",
+        "superior parietal lobule",
+        "BA7",
+        "Brodmann area 7",
+        "area 7"
+      ],
+      "category": "Attention / sensorimotor",
+      "tags": [
+        "Spatial processing",
+        "Visually guided behavior",
+        "Cognitive control"
+      ],
+      "description": "Superior parietal association cortex participates in visually guided behavior and attentional control; subdivisions near the intraparietal sulcus can be recruited by diverse demanding tasks.",
+      "citations": [
+        "vision",
+        "md"
+      ],
+      "domains": [
+        "Cognition",
+        "Action"
+      ]
+    },
+    {
+      "id": "pfc",
+      "aliases": [
+        "caudalmiddlefrontal",
+        "rostralmiddlefrontal",
+        "middle frontal gyrus",
+        "superiorfrontal",
+        "superior frontal gyrus",
+        "frontalpole",
+        "frontal pole",
+        "BA9",
+        "BA46",
+        "BA10",
+        "Brodmann area 9",
+        "Brodmann area 46",
+        "Brodmann area 10",
+        "area 9",
+        "area 46",
+        "area 10"
+      ],
+      "category": "Executive / association",
+      "tags": [
+        "Working memory",
+        "Task control",
+        "Goal-directed cognition"
+      ],
+      "description": "Frontal association cortex contains multiple systems, including portions participating in domain-general control and working memory; the large anatomical parcel does not uniquely identify the MD network.",
+      "citations": [
+        "md",
+        "control"
+      ],
+      "domains": [
+        "Cognition"
+      ]
+    },
+    {
+      "id": "orbit",
+      "aliases": [
+        "lateralorbitofrontal",
+        "medialorbitofrontal",
+        "orbitofrontal cortex",
+        "BA11",
+        "Brodmann area 11",
+        "area 11"
+      ],
+      "category": "Association",
+      "tags": [
+        "Semantic / affective processing"
+      ],
+      "description": "Orbital and ventromedial prefrontal association regions are heterogeneous; ventromedial portions appear in semantic processing meta-analyses.",
+      "citations": [
+        "semantic"
+      ],
+      "domains": [
+        "Cognition",
+        "Emotion"
+      ]
+    },
+    {
+      "id": "motor",
+      "aliases": [
+        "precentral",
+        "precentral gyrus",
+        "BA4",
+        "Brodmann area 4",
+        "area 4"
+      ],
+      "category": "Motor",
+      "tags": [
+        "Voluntary movement",
+        "Effector representations"
+      ],
+      "description": "Primary motor cortex contains somatotopic effector representations and contributes to voluntary movement, including articulatory motor output.",
+      "citations": [
+        "hcp",
+        "speech"
+      ],
+      "domains": [
+        "Action"
+      ]
+    },
+    {
+      "id": "premotor",
+      "aliases": [
+        "BA6",
+        "Brodmann area 6",
+        "area 6",
+        "supplementary motor area",
+        "SMA",
+        "premotor cortex"
+      ],
+      "category": "Motor",
+      "tags": [
+        "Movement preparation",
+        "Speech motor planning"
+      ],
+      "description": "Premotor and supplementary motor territories contribute to movement preparation and execution; speech involves interactions with frontal articulatory networks.",
+      "citations": [
+        "hcp",
+        "speech"
+      ],
+      "domains": [
+        "Action"
+      ]
+    },
+    {
+      "id": "somatosensory",
+      "aliases": [
+        "postcentral",
+        "postcentral gyrus",
+        "BA1",
+        "BA2",
+        "BA3",
+        "Brodmann area 1",
+        "Brodmann area 2",
+        "Brodmann area 3",
+        "area 1",
+        "area 2",
+        "area 3"
+      ],
+      "category": "Somatosensory",
+      "tags": [
+        "Somatosensory representations",
+        "Sensorimotor processing"
+      ],
+      "description": "Primary somatosensory territories contain differentiated body representations, with different cytoarchitectonic subdivisions.",
+      "citations": [
+        "hcp"
+      ],
+      "domains": [
+        "Perception"
+      ]
+    },
+    {
+      "id": "paracentral",
+      "aliases": [
+        "paracentral",
+        "paracentral lobule"
+      ],
+      "category": "Sensorimotor",
+      "tags": [
+        "Medial sensorimotor representation"
+      ],
+      "description": "The paracentral lobule includes medial precentral and postcentral sensorimotor territories.",
+      "citations": [
+        "hcp"
+      ],
+      "domains": [
+        "Perception",
+        "Action"
+      ]
+    },
+    {
+      "id": "insula",
+      "aliases": [
+        "insula",
+        "insular cortex"
+      ],
+      "category": "Multisensory / affective",
+      "tags": [
+        "Interoception",
+        "Sensory integration",
+        "Cognitive control"
+      ],
+      "description": "Meta-analytic evidence differentiates insular sensorimotor, cognitive, socio-emotional and sensory zones; the broad label is not a unique functional localizer.",
+      "citations": [
+        "insula",
+        "md"
+      ],
+      "domains": [
+        "Interoception",
+        "Perception",
+        "Cognition",
+        "Emotion"
+      ]
+    },
+    {
+      "id": "acc",
+      "aliases": [
+        "caudalanteriorcingulate",
+        "rostralanteriorcingulate",
+        "anterior cingulate gyrus",
+        "anterior cingulate cortex",
+        "BA24",
+        "BA32",
+        "Brodmann area 24",
+        "Brodmann area 32",
+        "area 24",
+        "area 32"
+      ],
+      "category": "Executive / association",
+      "tags": [
+        "Cognitive control",
+        "Task demands"
+      ],
+      "description": "Dorsomedial frontal and dorsal cingulate portions are recruited during cognitive demands. Anterior cingulate subdivisions differ, so a broad anatomical label is not evidence of a specific process.",
+      "citations": [
+        "md",
+        "control"
+      ],
+      "domains": [
+        "Cognition"
+      ]
+    },
+    {
+      "id": "pcc",
+      "aliases": [
+        "posteriorcingulate",
+        "isthmuscingulate",
+        "posterior cingulate cortex",
+        "posterior cingulate gyrus",
+        "BA23",
+        "BA31",
+        "Brodmann area 23",
+        "Brodmann area 31",
+        "area 23",
+        "area 31"
+      ],
+      "category": "Association",
+      "tags": [
+        "Semantic processing",
+        "Internally oriented cognition"
+      ],
+      "description": "Posterior cingulate regions participate in distributed association systems and appear in semantic memory meta-analyses.",
+      "citations": [
+        "semantic"
+      ],
+      "domains": [
+        "Cognition"
+      ]
+    },
+    {
+      "id": "precuneus",
+      "aliases": [
+        "precuneus"
+      ],
+      "category": "Association",
+      "tags": [
+        "Spatial processing",
+        "Association"
+      ],
+      "description": "Medial parietal association cortex contains diverse subdivisions; precise functional membership depends on location.",
+      "citations": [
+        "hcp"
+      ],
+      "domains": [
+        "Cognition"
+      ]
+    },
+    {
+      "id": "v1",
+      "aliases": [
+        "pericalcarine",
+        "calcarine cortex",
+        "calcarine sulcus",
+        "BA17",
+        "Brodmann area 17",
+        "area 17"
+      ],
+      "category": "Visual",
+      "tags": [
+        "Early vision",
+        "Retinotopic mapping"
+      ],
+      "description": "Striate cortex is primary visual cortex. Anatomical parcel boundaries approximate but do not replace individual retinotopic localization.",
+      "citations": [
+        "vision",
+        "hcp"
+      ],
+      "domains": [
+        "Perception"
+      ]
+    },
+    {
+      "id": "visual",
+      "aliases": [
+        "cuneus",
+        "lingual",
+        "lingual gyrus",
+        "lateraloccipital",
+        "lateral occipital cortex",
+        "occipital lobe",
+        "BA18",
+        "BA19",
+        "Brodmann area 18",
+        "Brodmann area 19",
+        "area 18",
+        "area 19"
+      ],
+      "category": "Visual",
+      "tags": [
+        "Visual feature processing",
+        "Visual association"
+      ],
+      "description": "Occipital territories include early and extrastriate visual regions involved in visual feature analysis and downstream recognition or action.",
+      "citations": [
+        "vision",
+        "hcp"
+      ],
+      "domains": [
+        "Perception"
+      ]
+    },
+    {
+      "id": "fusiform",
+      "aliases": [
+        "fusiform",
+        "fusiform gyrus",
+        "BA37",
+        "Brodmann area 37",
+        "area 37"
+      ],
+      "category": "Visual / semantic",
+      "tags": [
+        "Visual recognition",
+        "Semantic processing"
+      ],
+      "description": "Ventral temporal visual association regions contribute to object identification, and portions participate in semantic tasks; specialized visual populations are not uniformly distributed.",
+      "citations": [
+        "vision",
+        "semantic"
+      ],
+      "domains": [
+        "Perception",
+        "Cognition"
+      ]
+    },
+    {
+      "id": "mtl",
+      "aliases": [
+        "entorhinal",
+        "entorhinal cortex",
+        "parahippocampal",
+        "parahippocampal gyrus",
+        "hippocampus",
+        "BA28",
+        "BA35",
+        "BA36",
+        "Brodmann area 28",
+        "Brodmann area 35",
+        "Brodmann area 36",
+        "area 28",
+        "area 35",
+        "area 36"
+      ],
+      "category": "Memory",
+      "tags": [
+        "Declarative memory",
+        "Episodic memory"
+      ],
+      "description": "Medial temporal lobe regions are central to forming and maintaining declarative memories; hippocampal and adjacent cortical subdivisions play differentiated roles.",
+      "citations": [
+        "mtl"
+      ],
+      "domains": [
+        "Cognition"
+      ]
+    },
+    {
+      "id": "amygdala",
+      "aliases": [
+        "amygdala"
+      ],
+      "category": "Emotion / memory",
+      "tags": [
+        "Emotional significance",
+        "Memory modulation"
+      ],
+      "description": "The amygdala interacts with medial temporal memory circuits during emotionally salient events and can modulate encoding and storage.",
+      "citations": [
+        "emotion"
+      ],
+      "domains": [
+        "Emotion",
+        "Cognition"
+      ]
+    },
+    {
+      "id": "basalganglia",
+      "aliases": [
+        "caudate",
+        "putamen",
+        "pallidum",
+        "globus pallidus",
+        "accumbens area",
+        "accumbens",
+        "nucleus accumbens",
+        "striatum",
+        "subthalamic nucleus",
+        "substantia nigra"
+      ],
+      "category": "Motor / cognition / affect",
+      "tags": [
+        "Motor loops",
+        "Cognitive loops",
+        "Affective loops"
+      ],
+      "description": "Basal ganglia participate in partly segregated circuits connecting cortical and cerebellar systems, spanning motor, cognitive and affective functions. Specific nuclei and subterritories have distinct connectivity.",
+      "citations": [
+        "basal"
+      ],
+      "domains": [
+        "Action",
+        "Cognition",
+        "Emotion"
+      ]
+    },
+    {
+      "id": "thalamus",
+      "aliases": [
+        "thalamus",
+        "thalamus proper",
+        "pulvinar",
+        "mediodorsal nucleus"
+      ],
+      "category": "Sensory / cognition",
+      "tags": [
+        "Thalamocortical relay",
+        "Attentional control",
+        "Network coordination"
+      ],
+      "description": "Thalamic circuits relay and coordinate communication among cortical regions and contribute to attentional control; nuclei differ profoundly in targets and functions.",
+      "citations": [
+        "thalamus"
+      ],
+      "domains": [
+        "Perception",
+        "Cognition"
+      ]
+    },
+    {
+      "id": "cerebellum",
+      "aliases": [
+        "cerebellum",
+        "cerebellum cortex",
+        "cerebellar cortex",
+        "cerebellar hemisphere",
+        "cerebellar vermis",
+        "vermis"
+      ],
+      "category": "Cerebellar",
+      "tags": [
+        "Sensorimotor control",
+        "Cognitive tasks",
+        "Language / verbal memory"
+      ],
+      "description": "Cerebellar functional topography varies by lobule: anterior and VIII territories tend toward sensorimotor tasks, whereas posterior VI/Crus I and related territories are recruited during some cognitive and language tasks.",
+      "citations": [
+        "cerebellum"
+      ],
+      "domains": [
+        "Action",
+        "Cognition",
+        "Emotion"
+      ]
+    },
+    {
+      "id": "language_network",
+      "aliases": [
+        "language network",
+        "LanA"
+      ],
+      "category": "Functional network",
+      "tags": [
+        "Word and construction access",
+        "Linguistic composition",
+        "Comprehension and production"
+      ],
+      "description": "Population atlas estimates how often a location meets a subject-specific functional criterion for the language network; it is not an individual localizer or a syntax-only map.",
+      "citations": [
+        "lana",
+        "language"
+      ],
+      "domains": [
+        "Cognition"
+      ]
+    },
+    {
+      "id": "multiple_demand",
+      "aliases": [
+        "multiple demand network",
+        "MD network"
+      ],
+      "category": "Functional network",
+      "tags": [
+        "Working memory",
+        "Goal-directed control",
+        "Task difficulty"
+      ],
+      "description": "Frontoparietal multiple-demand territories are recruited by a wide range of demanding tasks. The probabilistic atlas estimates population correspondence, not activity in this experiment.",
+      "citations": [
+        "md_atlas",
+        "md",
+        "control"
+      ],
+      "domains": [
+        "Cognition"
+      ]
+    },
+    {
+      "id": "wm",
+      "aliases": [
+        "cerebral white matter",
+        "cerebellum white matter",
+        "cerebellar white matter",
+        "white matter",
+        "unknown white matter",
+        "wm"
+      ],
+      "category": "White matter",
+      "tags": [
+        "Structural connections",
+        "Axonal pathways"
+      ],
+      "description": "White matter is composed of fiber pathways. A broad tissue label does not identify an individual tract or its functional contribution; use a specific tract atlas where possible. BOLD signal in white matter requires cautious interpretation.",
+      "citations": [
+        "white_matter"
+      ],
+      "domains": []
+    },
+    {
+      "id": "language_tracts",
+      "aliases": [
+        "arcuate fasciculus",
+        "superior longitudinal fasciculus",
+        "inferior fronto occipital fasciculus",
+        "uncinate fasciculus",
+        "inferior longitudinal fasciculus"
+      ],
+      "category": "White matter / language",
+      "tags": [
+        "Network connections",
+        "Language-related pathways"
+      ],
+      "description": "These pathways carry structural connections among regions, some associated with language; functional interpretations vary by tract and subdivision. Overlap does not show tract integrity or prove that a pathway mediates an ISC effect.",
+      "citations": [
+        "language_tracts"
+      ],
+      "domains": [
+        "Cognition"
+      ]
+    },
+    {
+      "id": "fornix",
+      "aliases": [
+        "fornix",
+        "fornix crescent"
+      ],
+      "category": "White matter / memory",
+      "tags": [
+        "Hippocampal pathways",
+        "Episodic memory"
+      ],
+      "description": "A major hippocampal afferent and efferent pathway connecting components of memory circuitry. Structural overlap alone does not establish a memory-related mechanism.",
+      "citations": [
+        "fornix"
+      ],
+      "domains": [
+        "Cognition"
+      ]
+    },
+    {
+      "id": "brainstem",
+      "aliases": [
+        "brain stem",
+        "brainstem",
+        "reticular formation",
+        "midbrain",
+        "pons",
+        "medulla",
+        "medulla oblongata"
+      ],
+      "category": "Brainstem",
+      "tags": [
+        "Arousal",
+        "Autonomic regulation",
+        "Sensorimotor pathways"
+      ],
+      "description": "The brainstem contains heterogeneous nuclei and projection systems. Reticular circuits contribute to arousal and attention; other brainstem circuits have distinct autonomic or sensorimotor roles.",
+      "citations": [
+        "brainstem",
+        "hypothalamus"
+      ],
+      "domains": [
+        "Interoception",
+        "Cognition",
+        "Action"
+      ]
+    },
+    {
+      "id": "hypothalamus",
+      "aliases": [
+        "hypothalamus"
+      ],
+      "category": "Homeostasis",
+      "tags": [
+        "Autonomic regulation",
+        "Endocrine regulation"
+      ],
+      "description": "Hypothalamic nuclei integrate physiological signals and help regulate metabolic, endocrine and autonomic homeostasis. A broad hypothalamus label does not distinguish its individual nuclei.",
+      "citations": [
+        "hypothalamus"
+      ],
+      "domains": [
+        "Interoception"
+      ]
+    }
+  ]
+}

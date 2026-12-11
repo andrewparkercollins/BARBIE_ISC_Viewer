@@ -1,0 +1,15 @@
+{
+  "atlases": [
+    {"id":"dk","name":"Desikan–Killiany + subcortical segmentation (AFNI FreeSurfer)","path":"/PATH/FS.afni.TTN27.nii.gz","source_space":"TT_N27","registered_space":"TT_N27","source":"https://afni.nimh.nih.gov/pub/dist/doc/program_help/whereami_afni.html","version":"Record local AFNI release","labels":"/PATH/official_dk_labels.tsv"},
+    {"id":"ba","name":"Brodmann–Pijnenburg","path":"/PATH/Brodmann_registered.nii.gz","source_space":"MNI_N27","registered_space":"TT_N27","registration":"REPLACE with validated transform details","source":"https://afni.nimh.nih.gov/pub/dist/doc/program_help/whereami_afni.html","version":"Record release","labels":"/PATH/official_brodmann_labels.tsv"},
+    {"id":"julich","name":"Jülich-Brain v3.1 maximum probability atlas","path":"/PATH/Julich_registered.nii.gz","source_space":"MNI_2009c_asym","registered_space":"TT_N27","registration":"REPLACE with validated transform details","source":"https://afni.nimh.nih.gov/pub/dist/doc/program_help/whereami_afni.html","version":"3.1","labels":"/PATH/official_julich_labels.tsv"}
+  ],
+  "networks":[
+    {"id":"lana","name":"Fedorenko language network (LanA)","path":"/PATH/LanA_registered.nii.gz","source_space":"REPLACE with release template","registered_space":"TT_N27","registration":"REPLACE with validated transform details","source":"https://doi.org/10.1038/s41597-022-01645-3","version":"Lipkin et al. 2022; record selected map/sample","probability_scale":1,"threshold":0.25,"reference":"language_network"},
+    {"id":"md","name":"EvLab multiple-demand network","path":"/PATH/MD_registered.nii.gz","source_space":"REPLACE with release template","registered_space":"TT_N27","registration":"REPLACE with validated transform details","source":"https://doi.org/10.6084/m9.figshare.22306348","version":"Lipkin, Blank & Fedorenko 2023; record selected map/sample","probability_scale":1,"threshold":0.25,"reference":"multiple_demand"}
+  ],
+  "terms":[
+    {"id":"ns_syntax","name":"Syntax","group":"Neurosynth association","units":"association z","path":"/PATH/syntax_association_registered.nii.gz","source_space":"REPLACE with release template","registered_space":"TT_N27","registration":"REPLACE with validated transform details","source":"https://neurosynth.org/","version":"Record database/map version"},
+    {"id":"nq_sentence","name":"Sentence comprehension","group":"NeuroQuery prediction","units":"predicted map score","path":"/PATH/sentence_comprehension_registered.nii.gz","source_space":"REPLACE with release template","registered_space":"TT_N27","registration":"REPLACE with validated transform details","source":"https://github.com/neuroquery/neuroquery","version":"Record model version"}
+  ]
+}

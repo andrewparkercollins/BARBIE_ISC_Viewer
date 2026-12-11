@@ -1,0 +1,6 @@
+{
+  "MNI_2009c_asym": {
+    "nwarp": "/ABSOLUTE/PATH/TO/REVIEWED_MNI2009c_TO_TARGET_WARP.nii.gz",
+    "qc_note": "REPLACE with reference template identity, transform generation details, visual QC and reviewer/date"
+  }
+}

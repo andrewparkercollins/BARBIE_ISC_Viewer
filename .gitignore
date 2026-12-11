@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.DS_Store
+# Neuroimaging volumes excluded by default: GitHub Pages publishes site assets publicly.
+public/data/*.nii
+public/data/*.nii.gz
+# To publish explicitly: git add -f public/data/FILENAME.nii.gz
+
+# ROI metadata contains derived participant-group imaging results; do not publish by default.
+public/data/roi_annotations.json
+public/data/roi_annotations.tmp
+roi_sources.local.json
+roi_warps.local.json
+roi_resources/
+__pycache__/
