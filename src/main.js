@@ -1,3 +1,4 @@
+import { mountRegionalResults } from './regional_results.js';
 import { BarbieMeshView, mountLayer } from './mesh-view.js';
 import NiiVue, { SLICE_TYPE } from '@niivue/niivue';
 import './style.css';
@@ -72,6 +73,7 @@ async function init(){
  await getROI();updateClusters();
  try {
    nv=new NiiVue({sliceType:SLICE_TYPE.MULTIPLANAR});
+   nv.isSagittalNoseLeft = true;
    await nv.attachToCanvas(el('gl'));
    state.loaded=true;
    await updateMap();
@@ -106,6 +108,8 @@ async function ensureOutlineBase() {
             outlineBase = new NiiVue({
                 sliceType: SLICE_TYPE[state.view]
             });
+
+            outlineBase.isSagittalNoseLeft = true;
 
             await outlineBase.attachToCanvas(outlineCanvas);
 
@@ -365,6 +369,7 @@ function updateGallery(){
    fig.append(pic,label);div.append(fig);
  }
 }
+mountRegionalResults(path('data','roi_summary.json'), () => state.manifest);
 for(const b of document.querySelectorAll('[data-tab]'))b.addEventListener('click',()=>{
  document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
  document.querySelectorAll('section[id^="tab-"]').forEach(x=>x.classList.toggle('hidden',x.id!==`tab-${b.dataset.tab}`));

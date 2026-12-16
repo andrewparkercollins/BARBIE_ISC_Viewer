@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "roi_sha256": "8635d854801bff1c90616be295e12605467f5a8a419d147bf54eb5662039ae7d",
+  "roi_source_sha256": "86190e8d6976f957d398b1f303e1dafee25a8a84c1c417203c90bf1b541be78c",
+  "stats_space": "TT_N27",
+  "mask_voxels": 186336,
+  "voxel_mm3": 8,
+  "fdr_q": 0.05,
+  "definition": "NIfTI RAS+ voxel center x<0 left, x>0 right, x=0 midline (1e-5 mm tolerance); full analysis mask",
+  "counts": {
+    "left": 91250,
+    "right": 95086,
+    "midline": 0
+  },
+  "models": {
+    "PhonCog_joint": {
+      "Phon_AnnaK": {
+        "left": {
+          "positive": 23730,
+          "negative": 15688
+        },
+        "right": {
+          "positive": 33468,
+          "negative": 12361
+        },
+        "midline": {
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "Phon_NN": {
+        "left": {
+          "positive": 1118,
+          "negative": 2485
+        },
+        "right": {
+          "positive": 491,
+          "negative": 4325
+        },
+        "midline": {
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "Cog_AnnaK": {
+        "left": {
+          "positive": 13081,
+          "negative": 21172
+        },
+        "right": {
+          "positive": 7121,
+          "negative": 28603
+        },
+        "midline": {
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "Cog_NN": {
+        "left": {
+          "positive": 2238,
+          "negative": 6690
+        },
+        "right": {
+          "positive": 950,
+          "negative": 7950
+        },
+        "midline": {
+          "positive": 0,
+          "negative": 0
+        }
+      }
+    },
+    "Phon_only": {
+      "Phon_AnnaK": {
+        "left": {
+          "positive": 22267,
+          "negative": 15839
+        },
+        "right": {
+          "positive": 31085,
+          "negative": 12837
+        },
+        "midline": {
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "Phon_NN": {
+        "left": {
+          "positive": 1205,
+          "negative": 2579
+        },
+        "right": {
+          "positive": 525,
+          "negative": 4405
+        },
+        "midline": {
+          "positive": 0,
+          "negative": 0
+        }
+      }
+    },
+    "Cog_only": {
+      "Cog_AnnaK": {
+        "left": {
+          "positive": 13173,
+          "negative": 19362
+        },
+        "right": {
+          "positive": 7725,
+          "negative": 23389
+        },
+        "midline": {
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "Cog_NN": {
+        "left": {
+          "positive": 2158,
+          "negative": 6319
+        },
+        "right": {
+          "positive": 941,
+          "negative": 7184
+        },
+        "midline": {
+          "positive": 0,
+          "negative": 0
+        }
+      }
+    },
+    "intercept": {
+      "ISC": {
+        "left": {
+          "positive": 75773,
+          "negative": 8
+        },
+        "right": {
+          "positive": 78410,
+          "negative": 0
+        },
+        "midline": {
+          "positive": 0,
+          "negative": 0
+        }
+      }
+    }
+  }
+}
